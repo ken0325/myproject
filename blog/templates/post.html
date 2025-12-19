@@ -1,0 +1,31 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+{% block TITLE %}BLOG - POST{% endblock TITLE %}
+
+{% block CONTENT %}
+   <!--Post Title-->
+        <h1 class="blogTitle mt-5">{{ post.title }}</h1>
+        <p class="postMeta">By {{ post.user }}. Updated at {{ post.updated }}</p>
+
+        <!--Post Content-->
+            <div class="blogContent mt-5 mb-5">
+            <div class="row">
+
+                <div class="col-12 col-sm-6 col-md-7 col-lg-8">
+                    <div class="me-sm-3">
+                        {{ post.body | safe }}
+                    </div>
+                </div>
+
+                <!--Thumbnail-->
+                <div class="col-12 col-sm-6 col-md-5 col-lg-4">
+                    <figure class="figure flow-right">
+                        <img src="{% get_media_prefix %}{{ post.image }}" class="figure-img rounded mx-auto img-fluid">
+                        <figcaption class="figure-caption mt-2">{{ post.image_caption }}</figcaption>
+                    </figure>
+                </div>
+
+            </div>
+        </div>
+{% endblock CONTENT %}

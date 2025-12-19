@@ -1,0 +1,14 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+{% block TITLE %}BLOG - register{% endblock TITLE %}
+
+{% block CONTENT %}
+   <!--Post Title-->
+        <h1 class="blogTitle mt-5">Register a New User</h1>
+        <form class="form-with-validation" action="/users/" method="post">
+            {% csrf_token %}
+                {{ form }}
+            <button class="form-submit">Submit</button>    
+        </form>
+{% endblock CONTENT %}

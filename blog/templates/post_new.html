@@ -1,0 +1,17 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+{% block TITLE %}BLOG - new POST{% endblock TITLE %}
+
+{% block CONTENT %}
+   <section>
+        <h1 class="blogTitle mt-5">new post</h1>
+
+
+            <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create Post</button>
+    </form>
+   </section>
+{% endblock CONTENT %}
