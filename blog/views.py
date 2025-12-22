@@ -8,7 +8,7 @@ from django.contrib.auth.decorators import login_required
 from .forms import PostForm
 
 DEFUALT_PAGE_NO = 1
-RECORD_PER_PAGE = 2
+RECORD_PER_PAGE = 5
 
 # Create your views here.
 def home (request):
@@ -57,7 +57,7 @@ def type (request, type_id):
     paginator = Paginator(posts, RECORD_PER_PAGE)
     page = paginator.get_page(page_no)
 
-    data = {'types': types, 'posts': page}
+    data = {'types': types, 'posts': page, 'show_menu': True}
     return render(request, 'index.html', data)
 
 @login_required(login_url="/users/login/")

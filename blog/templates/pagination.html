@@ -2,27 +2,19 @@
 <div class="row mt-5">
   <nav aria-label="Page navigation example">
     <ul class="pagination justify-content-center">
-      <!--PREVIOUS ICON-->
+      
       {% if page.has_previous %}
       <li class="page-item">
-        <a class="page-link" href="?page={{ page.previous_page_number }}&term={{ request.GET.term }}">&lt;</a>
+        <a class="page-link" href="?page={{ page.previous_page_number }}&term={{ request.GET.term }}"><i class="bi bi-chevron-double-left"></i>{% comment %} &lt; {% endcomment %}</a>
       </li>
-      {% comment %} {% else %}
-      <li class="page-item disabled">
-        <a class="page-link" href="#">&lt;</a>
-      </li> {% endcomment %}
       {% endif %}
 
-      <!--PAGE-->
       {% for p in page.paginator.page_range %}
-      <li class="page-item {% if p == page.number%} active {% endif %}"><a class="page-link" href="?page={{ p }}&term={{ request.GET.term }}">{{ p }}</a></li>
+        <li class="page-item {% if p == page.number%} active {% endif %}"><a class="page-link" href="?page={{ p }}&term={{ request.GET.term }}">{{ p }}</a></li>
       {% endfor %}
 
-      <!--NEXT ICON-->
       {% if  page.has_next %}
-      <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}&term={{ request.GET.term }}">&gt;</a></li>
-      {% comment %} {% else %}
-      <li class="page-item disabled"><a class="page-link" href="#">&gt;</a></li> {% endcomment %}
+        <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}&term={{ request.GET.term }}"><i class="bi bi-chevron-double-right"></i>{% comment %} &gt; {% endcomment %}</a></li>
       {% endif %}
     </ul>
   </nav>

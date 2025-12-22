@@ -1,0 +1,68 @@
+<!--Navbar-->
+<nav class="navbar navbar-expand-lg bg-body-tertiary bg-secondary-subtle">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'home' %}">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Offcanvas</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav flex-grow-1 pe-3">
+          <li class="nav-item">
+            {% url 'home' as urlHome %}
+            {% url 'index' as urlIndex %}
+            <a class="nav-link {% if request.path == urlHome or request.path == urlIndex %} active {% endif %}" href="{{ urlHome }}">Home</a>
+          </li>
+          <li class="nav-item">
+            {% url 'about' as urlHome %}
+            <a class="nav-link {% if request.path == urlHome %} active {% endif %}" href="{% url 'about' %}">About</a>
+          </li>
+          <li class="nav-item">
+            {% url 'contact' as urlHome %}
+            <a class="nav-link {% if request.path == urlHome %} active {% endif %}" href="{% url 'contact' %}">Contact</a>
+          </li>
+        </ul>
+        {% comment %} <ul class="navbar-nav justify-content-end pe-2"> 
+          <li class="nav-item dropdown-center">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" **data-bs-display="static"** aria-expanded="false">
+              <i class="bi bi-globe me-2"></i>Languages
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="#">Chinese</a></li>
+              <li><a class="dropdown-item" href="#">English</a></li>
+            </ul>
+          </li>
+        </ul> {% endcomment %}
+        <!-- User Authentication Check -->
+        <ul class="navbar-nav justify-content-end"> 
+          {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle me-2"></i>{{ user.username }}
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg-end me-2" aria-labelledby="userDropdown">
+                <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Account</a></li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-sliders me-2"></i>Settings</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <form action="{% url 'logout' %}" method="post">
+                      {% csrf_token %}
+                      <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-left me-2"></i>Log Out</button>
+                  </form>
+                </li>
+              </ul>
+            </li>
+          {% else %}
+            <li class="nav-item">
+              <a class="nav-link me-2" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right me-2"></i>Login</a>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

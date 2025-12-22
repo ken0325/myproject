@@ -5,24 +5,36 @@
 
 {% block CONTENT %}
     <!--Post List-->
-    <div class="blogContent mt-1 mb-5">
-        <div class="row">
-            {% for post in posts %}
-            <div class="card col-6 col-md-4 col-lg-3 mt-3 mb-3">
-            <img
-                src="{% get_media_prefix %}{{ post.image }}"
-                class="card-img-top rounded"
-            />
-            <div class="card-body">
-                <h5 class="card-title">{{ post.title }}</h5>
-                <p class="card-text">{{ post.publish_time }}</p>
-                <a href="{% url 'post' id=post.id slug=post.slug %}" class="card-link">View</a>
+    {% for post in posts %}
+        <div class="card shadow-sm border-0 m-2">
+            <div class="row g-0">
+                <div class="{% if post.image %} col-md-9 {% endif %}">
+                    <div class="card-body d-flex flex-column justify-content-between h-100">
+                        <div>
+                            <div class="p-2">
+                                {% comment %} <img src="" alt="Avatar" class="rounded-circle" style="width: 30px; height: 30px;"/> {% endcomment %}
+                                <i class="bi bi-person-circle"></i>
+                                <a href="#" class="customer-link">{{ post.user }}</a>
+                            </div>
+                            <span class="badge text-bg-secondary mb-2">#tag</span>
+                            <h5 class="card-title" style="font-weight: bold;">
+                                <a href="{% url 'post' id=post.id slug=post.slug %}" class="customer-link">{{ post.title }}</a>
+                            </h5>
+                            <p class="card-subtitle mb-2 text-body-secondary col-12 text-truncate">{{ post.body | striptags }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% if post.image %}
+                    <div class="col-md-3 d-flex justify-content-center align-items-center" >
+                        <div class="square-container">
+                            <img src="{% get_media_prefix %}{{ post.image }}" class="rounded square-img flex-shrink-0" alt="{{ post.title }}">
+                        </div>
+                    </div>
+                {% endif %} 
             </div>
-            </div>
-            {% endfor %}
         </div>
-
-        {% include 'pagination.html' with page=posts %} 
-
-    </div>
+    {% empty %}
+      <p>暫時沒有貼文。</p>
+    {% endfor %}
+    {% include 'pagination.html' with page=posts %} 
 {% endblock CONTENT %}

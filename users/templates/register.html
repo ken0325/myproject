@@ -4,11 +4,20 @@
 {% block TITLE %}BLOG - register{% endblock TITLE %}
 
 {% block CONTENT %}
-   <!--Post Title-->
-        <h1 class="blogTitle mt-5">Register a New User</h1>
-        <form class="form-with-validation" action="/users/" method="post">
+    {% comment %} <h1 class="blogTitle mt-5">Register a New User</h1>
+    <form class="form-with-validation" action="/users/" method="post">
+        {% csrf_token %}
+            {{ form }}
+        <button class="form-submit">Submit</button>    
+    </form>
+    <p class="mt-2"><a href="{% url 'login' %}">have account yet, go to login</a></p> {% endcomment %}
+     <div class="container mt-5">
+        <h2>User Registration</h2>
+        <form method="POST">
             {% csrf_token %}
-                {{ form }}
-            <button class="form-submit">Submit</button>    
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Register</button>
         </form>
+        <p class="mt-3">Already have an account? <a href="{% url 'login' %}">Login here</a>.</p>
+    </div>
 {% endblock CONTENT %}

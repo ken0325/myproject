@@ -6,7 +6,7 @@
 {% block CONTENT %}
    <!--Post Title-->
         <h1 class="blogTitle mt-5">{{ post.title }}</h1>
-        <p class="postMeta">By {{ post.user }}. Updated at {{ post.updated }}</p>
+        <p class="postMeta">By {{ post.user }}. Updated at {{ post.updated | date:"Y-m-d H:i"  }}</p>
 
         <!--Post Content-->
             <div class="blogContent mt-5 mb-5">

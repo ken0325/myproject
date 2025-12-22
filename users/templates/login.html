@@ -4,14 +4,29 @@
 {% block TITLE %}BLOG - login{% endblock TITLE %}
 
 {% block CONTENT %}
-   <!--Post Title-->
-        <h1 class="blogTitle mt-5">Login</h1>
-        <form class="form-with-validation" action="/users/login/" method="post">
-            {% csrf_token %}
-                {{ form }}
-            {% if request.GET.next %}
-                <input type="hidden" name="next" value="{{ request.GET.next }}"/>
-            {% endif %}
-            <button class="form-submit">Submit</button>    
-        </form>
+    {% comment %} <h1 class="blogTitle mt-5">Login</h1>
+    <form class="form-with-validation" action="/users/login/" method="post">
+        {% csrf_token %}
+            {{ form }}
+        {% if request.GET.next %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}"/>
+        {% endif %}
+        <button class="form-submit">Submit</button>    
+    </form>
+    <p class="mt-2"><a href="{% url 'register' %}">not have account yet, go to register</a></p> {% endcomment %}
+
+
+
+
+    <h1 class="blogTitle mt-5">Login</h1>
+    <form class="form-with-validation" action="{% url 'login' %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if request.GET.next %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}"/>
+        {% endif %}
+        <button class="form-submit">Login</button>    
+    </form>
+    <p class="mt-2"><a href="{% url 'register' %}">Not have an account yet? Go to register</a></p>
+
 {% endblock CONTENT %}
