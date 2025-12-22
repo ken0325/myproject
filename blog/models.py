@@ -1,6 +1,7 @@
 from django.utils import timezone
 from django.db import models
 from django.contrib.auth.models import User
+from django_summernote.fields import SummernoteTextField
 
 # Create your models here.
 class Type(models.Model):
@@ -14,7 +15,8 @@ class Type(models.Model):
 class Post(models.Model):
     title = models.CharField(max_length=255, default='')
     slug = models.SlugField(max_length=500, default='')
-    body = models.TextField(default='')
+    body = models.TextField()
+    # body = SummernoteTextField()
     image = models.ImageField(default='', blank=True, null=True) # pillow required
     image_caption = models.CharField(max_length=255, default='')
     is_featured_post = models.BooleanField(default=False)
